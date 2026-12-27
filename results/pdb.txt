@@ -1,0 +1,29 @@
+> pytest/__main__.py(1)<module>()
+-> """The pytest entry point."""
+(Pdb) Breakpoint 1 at backend/app/repository.py:34
+(Pdb) Breakpoint 2 at backend/app/repository.py:36
+(Pdb) > backend/app/repository.py(34)transaction()
+-> connection.commit()
+(Pdb) True
+(Pdb) > backend/app/repository.py(32)transaction()
+-> with connection.cursor(dictionary=True, buffered=True) as cursor:
+(Pdb) False
+(Pdb) Disabled breakpoint 1 at backend/app/repository.py:34
+(Pdb) > backend/app/repository.py(36)transaction()
+-> connection.rollback()
+(Pdb) True
+(Pdb) > backend/app/repository.py(37)transaction()
+-> raise
+(Pdb) False
+(Pdb) > backend/app/repository.py(36)transaction()
+-> connection.rollback()
+(Pdb) True
+(Pdb) > backend/app/repository.py(37)transaction()
+-> raise
+(Pdb) False
+(Pdb) .
+1 passed in 0.40s
+The program exited via sys.exit(). Exit status: 0
+> pytest/__main__.py(1)<module>()
+-> """The pytest entry point."""
+(Pdb) 

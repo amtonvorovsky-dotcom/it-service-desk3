@@ -1,0 +1,40 @@
+{'MySQL': '8.4.13', 'db': 'service_desk', 'account': 'service_desk_app@localhost'}
+['equipment', 'ticket_events', 'tickets']
+1 | Не включается компьютер в аудитории 204 | Рабочая станция Lenovo ThinkCentre
+2 | Проектор не выводит изображение | Проектор Epson EB-X49
+3 | Восстановить подключение к локальной сети | Коммутатор TP-Link TL-SG1024
+ * Serving Flask app 'app'
+ * Debug mode: off
+Flask PID 50 GET /api/health {'status': 'ok', 'storage': 'mysql'}
+GET /api/tickets  HTTP 200
+IDs: [3, 2, 1]
+GROUP BY: [{'status': 'closed', 'n': 1}, {'status': 'in_progress', 'n': 1}, {'status': 'new', 'n': 1}]
+GET /api/stats  HTTP 200
+{'byStatus': {'closed': 1, 'in_progress': 1, 'new': 1}, 'equipment': 4, 'total': 3}
+GET /api/tickets {'status': 'in_progress', 'q': 'НЕ'} HTTP 200
+IDs: [2]
+GET /api/tickets {'status': 'new', 'q': 'проектор'} HTTP 200
+IDs: []
+Before: {'tickets': 3, 'events': 3}
+POST /api/tickets  HTTP 400
+{'code': 'EQUIPMENT_NOT_FOUND', 'message': 'Оборудование не найдено.'}
+After: {'tickets': 3, 'events': 3}
+POST /api/tickets  HTTP 201
+Location: /api/tickets/4
+4 Не печатает принтер Принтер HP LaserJet Pro new
+Flask PID 50 stopped
+ * Serving Flask app 'app'
+ * Debug mode: off
+Flask PID 58 GET /api/health {'status': 'ok', 'storage': 'mysql'}
+GET /api/tickets/4  HTTP 200
+Identical JSON: True
+PATCH /api/tickets/4  HTTP 200
+status: in_progress
+GET /api/tickets/4/events  HTTP 200
+updated Статус: Новая → В работе
+created Заявка зарегистрирована
+DELETE /api/tickets/4  HTTP 204
+GET /api/tickets/4  HTTP 404
+Events left: 0
+Final: {'tickets': 3, 'events': 3}
+Flask PID 58 stopped

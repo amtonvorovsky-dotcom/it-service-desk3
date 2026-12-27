@@ -1,0 +1,16 @@
+b app/repository.py:34
+b app/repository.py:36
+c
+p connection.in_transaction
+n
+p connection.in_transaction
+disable 1
+c
+p connection.in_transaction
+n
+p connection.in_transaction
+c
+p connection.in_transaction
+n
+p connection.in_transaction
+c
